@@ -1,4 +1,4 @@
-from pathlib import Path
+import os
 
 
 ENTRY = (
@@ -27,9 +27,9 @@ ENTRY = (
 
 
 def main() -> None:
-    output_path = Path("/output/entry.txt")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(ENTRY, encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as entry_file:
+        entry_file.write(ENTRY)
 
 
 if __name__ == "__main__":
